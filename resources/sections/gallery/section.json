@@ -1,0 +1,22 @@
+{
+    "type": "gallery",
+    "name": "Gallery",
+    "description": "A grid of photos, with optional captions.",
+    "variants": [
+        { "value": "grid", "label": "Even grid" },
+        { "value": "wide", "label": "Wide photos" }
+    ],
+    "props": [
+        { "key": "heading", "label": "Heading", "kind": "text", "max": 120 },
+        { "key": "text", "label": "Intro", "kind": "textarea", "max": 400 }
+    ],
+    "items": {
+        "label": "Photo",
+        "min": 0,
+        "max": 24,
+        "props": [
+            { "key": "image", "label": "Photo", "kind": "image", "required": true },
+            { "key": "caption", "label": "Caption", "kind": "text", "max": 120 }
+        ]
+    }
+}

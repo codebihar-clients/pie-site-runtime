@@ -1,0 +1,19 @@
+{
+    "type": "contact",
+    "name": "Contact",
+    "description": "How to reach you: email, phone, address and opening hours.",
+    "variants": [
+        { "value": "simple", "label": "Simple" },
+        { "value": "split", "label": "With an image" }
+    ],
+    "props": [
+        { "key": "heading", "label": "Heading", "kind": "text", "max": 120 },
+        { "key": "text", "label": "Text", "kind": "textarea", "max": 400 },
+        { "key": "email", "label": "Email", "kind": "email" },
+        { "key": "phone", "label": "Phone", "kind": "text", "max": 30 },
+        { "key": "address", "label": "Address", "kind": "textarea", "max": 300 },
+        { "key": "hours", "label": "Opening hours", "kind": "textarea", "max": 300 },
+        { "key": "map", "label": "Map link", "kind": "url" },
+        { "key": "image", "label": "Image", "kind": "image" }
+    ]
+}

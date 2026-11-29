@@ -1,0 +1,14 @@
+{
+    "type": "cta",
+    "name": "Call to action",
+    "description": "A short message with a button, to get visitors to act.",
+    "variants": [
+        { "value": "band", "label": "Coloured band" },
+        { "value": "card", "label": "Card" }
+    ],
+    "props": [
+        { "key": "heading", "label": "Heading", "kind": "text", "required": true, "max": 120 },
+        { "key": "text", "label": "Text", "kind": "textarea", "max": 300 },
+        { "key": "link", "label": "Button", "kind": "link", "required": true }
+    ]
+}

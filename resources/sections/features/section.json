@@ -1,0 +1,25 @@
+{
+    "type": "features",
+    "name": "Features",
+    "description": "A set of services, benefits or features, each with a title and text.",
+    "variants": [
+        { "value": "grid", "label": "Cards in a grid" },
+        { "value": "list", "label": "Simple list" }
+    ],
+    "props": [
+        { "key": "eyebrow", "label": "Small label", "kind": "text", "max": 40 },
+        { "key": "heading", "label": "Heading", "kind": "text", "max": 120 },
+        { "key": "text", "label": "Intro", "kind": "textarea", "max": 400 }
+    ],
+    "items": {
+        "label": "Feature",
+        "min": 1,
+        "max": 12,
+        "props": [
+            { "key": "title", "label": "Title", "kind": "text", "required": true, "max": 80 },
+            { "key": "text", "label": "Text", "kind": "textarea", "max": 400 },
+            { "key": "image", "label": "Image", "kind": "image" },
+            { "key": "link", "label": "Link", "kind": "link" }
+        ]
+    }
+}
