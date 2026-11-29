@@ -1,0 +1,78 @@
+{
+    "type": "steps",
+    "name": "Steps",
+    "description": "How it works, as numbered steps.",
+    "variants": [
+        {
+            "value": "row",
+            "label": "Side by side"
+        },
+        {
+            "value": "list",
+            "label": "Stacked"
+        }
+    ],
+    "props": [
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Intro",
+            "kind": "textarea",
+            "max": 400
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
+    ],
+    "items": {
+        "label": "Step",
+        "min": 1,
+        "max": 8,
+        "props": [
+            {
+                "key": "title",
+                "label": "Title",
+                "kind": "text",
+                "required": true,
+                "max": 80
+            },
+            {
+                "key": "text",
+                "label": "Text",
+                "kind": "textarea",
+                "max": 300
+            }
+        ]
+    }
+}

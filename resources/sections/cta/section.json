@@ -1,14 +1,68 @@
 {
     "type": "cta",
     "name": "Call to action",
-    "description": "A short message with a button, to get visitors to act.",
+    "description": "A short message with a button that asks visitors to act.",
     "variants": [
-        { "value": "band", "label": "Coloured band" },
-        { "value": "card", "label": "Card" }
+        {
+            "value": "band",
+            "label": "Centered band"
+        },
+        {
+            "value": "split",
+            "label": "Text beside the button"
+        },
+        {
+            "value": "card",
+            "label": "Card"
+        }
     ],
     "props": [
-        { "key": "heading", "label": "Heading", "kind": "text", "required": true, "max": 120 },
-        { "key": "text", "label": "Text", "kind": "textarea", "max": 300 },
-        { "key": "link", "label": "Button", "kind": "link", "required": true }
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "required": true,
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Text",
+            "kind": "textarea",
+            "max": 300
+        },
+        {
+            "key": "link",
+            "label": "Button",
+            "kind": "link",
+            "required": true
+        },
+        {
+            "key": "secondary",
+            "label": "Second button",
+            "kind": "link"
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
     ]
 }

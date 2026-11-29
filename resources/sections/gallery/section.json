@@ -1,22 +1,81 @@
 {
     "type": "gallery",
     "name": "Gallery",
-    "description": "A grid of photos, with optional captions.",
+    "description": "A set of photos with optional captions.",
     "variants": [
-        { "value": "grid", "label": "Even grid" },
-        { "value": "wide", "label": "Wide photos" }
+        {
+            "value": "grid",
+            "label": "Even grid"
+        },
+        {
+            "value": "mosaic",
+            "label": "Mosaic, first photo large"
+        },
+        {
+            "value": "wide",
+            "label": "Two wide columns"
+        }
     ],
     "props": [
-        { "key": "heading", "label": "Heading", "kind": "text", "max": 120 },
-        { "key": "text", "label": "Intro", "kind": "textarea", "max": 400 }
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Intro",
+            "kind": "textarea",
+            "max": 400
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
     ],
     "items": {
         "label": "Photo",
         "min": 0,
         "max": 24,
         "props": [
-            { "key": "image", "label": "Photo", "kind": "image", "required": true },
-            { "key": "caption", "label": "Caption", "kind": "text", "max": 120 }
+            {
+                "key": "image",
+                "label": "Photo",
+                "kind": "image",
+                "required": true
+            },
+            {
+                "key": "caption",
+                "label": "Caption",
+                "kind": "text",
+                "max": 120
+            }
         ]
     }
 }

@@ -1,37 +1,61 @@
-@php $variant = $variant === 'list' ? 'list' : 'grid'; @endphp
+@php $variant = in_array($variant, ['grid', 'split', 'numbered'], true) ? $variant : 'grid'; @endphp
 @once
 <style>
-.pie-features-head{max-width:720px;margin-bottom:36px}
-.pie-features-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.pie-features-grid .pie-card .pie-media{border-radius:0;aspect-ratio:4/3}
-.pie-features-grid .pie-card-body{padding:20px}
-.pie-features-list{display:grid;gap:28px;max-width:820px}
-.pie-features-list .pie-feature{display:grid;gap:18px;grid-template-columns:1fr}
-@media (min-width:640px){.pie-features-list .pie-feature.has-image{grid-template-columns:160px 1fr}}
-.pie-features-list .pie-media{aspect-ratio:4/3}
-.pie-feature p{margin:0}
-.pie-feature a{display:inline-block;margin-top:10px;color:var(--pie-primary);font-weight:600;text-decoration:none}
+.pie-features-grid .pie-card{display:flex;flex-direction:column;gap:12px;padding:0;overflow:hidden}
+.pie-features-grid .pie-card-body{padding:clamp(22px,2.6vw,30px);display:flex;flex-direction:column;gap:10px;flex:1}
+.pie-features-grid .pie-card-body p{margin:0;color:var(--t-muted)}
+.pie-features-grid .pie-card .pie-media{border-radius:0}
+.pie-feature-dot{width:40px;height:40px;border-radius:calc(var(--pie-radius) * .6);background:var(--t-soft);display:grid;place-items:center;color:var(--t-accent);font-weight:700;font-size:15px}
+.pie-features-split{display:grid;gap:clamp(32px,5vw,80px)}
+@media (min-width:900px){.pie-features-split{grid-template-columns:.9fr 1.1fr}.pie-features-split .pie-head{position:sticky;top:110px;align-self:start;margin-bottom:0}}
+.pie-features-numbered .pie-feature-rows{max-width:880px}
+.pie-feature-rows{display:grid}
+.pie-feature-row{display:grid;gap:6px;padding:26px 0;border-top:1px solid var(--t-line)}
+.pie-feature-row:last-child{border-bottom:1px solid var(--t-line)}
+.pie-feature-row p{margin:0;color:var(--t-muted)}
+.pie-features-numbered .pie-feature-row{grid-template-columns:72px 1fr;column-gap:20px}
+.pie-feature-num{font-family:var(--pie-font-heading);font-size:clamp(28px,3vw,40px);line-height:1;color:var(--t-accent);font-weight:var(--pie-heading-weight)}
+.pie-feature-row .pie-link{margin-top:6px}
 </style>
 @endonce
-<div class="pie-wrap">
-    @if (! empty($props['heading']) || ! empty($props['text']) || ! empty($props['eyebrow']))
-        <div class="pie-features-head">
-            @if (! empty($props['eyebrow']))<p class="pie-eyebrow">{{ $props['eyebrow'] }}</p>@endif
-            @if (! empty($props['heading']))<h2>{{ $props['heading'] }}</h2>@endif
-            @if (! empty($props['text']))<p class="pie-muted">{{ $props['text'] }}</p>@endif
+@if ($variant === 'grid')
+    <div class="pie-wrap pie-features-grid">
+        @include('pie::partials.head', ['props' => $props])
+        <div class="pie-grid" style="--pie-min:260px">
+            @foreach ($items as $i => $item)
+                @php $img = \Piehost\SiteRuntime\Safe::image($item['image'] ?? null); @endphp
+                <article class="pie-card">
+                    @if ($img)
+                        @include('pie::partials.media', ['image' => $item['image'], 'ratio' => '4/3', 'sizes' => '(min-width: 900px) 33vw, 100vw'])
+                    @endif
+                    <div class="pie-card-body">
+                        @if (! $img)
+                            <span class="pie-feature-dot">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                        @endif
+                        <h3>{{ $item['title'] ?? '' }}</h3>
+                        @if (! empty($item['text']))<p>{{ $item['text'] }}</p>@endif
+                        @include('pie::partials.link', ['link' => $item['link'] ?? null, 'class' => 'pie-link'])
+                    </div>
+                </article>
+            @endforeach
         </div>
-    @endif
-    <div class="pie-features-{{ $variant }}">
-        @foreach ($items as $item)
-            @php $hasImage = \Piehost\SiteRuntime\Safe::image($item['image'] ?? null) !== null; @endphp
-            <article class="pie-feature {{ $variant === 'grid' ? 'pie-card' : '' }} {{ $hasImage ? 'has-image' : '' }}">
-                @if ($hasImage)<div class="pie-media">@include('pie::partials.image', ['image' => $item['image'], 'sizes' => '(min-width: 860px) 33vw, 100vw'])</div>@endif
-                <div class="pie-card-body">
-                    <h3>{{ $item['title'] ?? '' }}</h3>
-                    @if (! empty($item['text']))<p class="pie-muted">{{ $item['text'] }}</p>@endif
-                    @include('pie::partials.link', ['link' => $item['link'] ?? null, 'class' => 'pie-feature-link'])
-                </div>
-            </article>
-        @endforeach
     </div>
-</div>
+@else
+    <div class="pie-wrap pie-features-{{ $variant }}">
+        @include('pie::partials.head', ['props' => $props])
+        <div class="pie-feature-rows">
+            @foreach ($items as $i => $item)
+                <div class="pie-feature-row">
+                    @if ($variant === 'numbered')
+                        <span class="pie-feature-num">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                    @endif
+                    <div>
+                        <h3>{{ $item['title'] ?? '' }}</h3>
+                        @if (! empty($item['text']))<p>{{ $item['text'] }}</p>@endif
+                        @include('pie::partials.link', ['link' => $item['link'] ?? null, 'class' => 'pie-link'])
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+@endif

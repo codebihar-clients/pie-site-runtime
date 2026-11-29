@@ -1,0 +1,109 @@
+{
+    "type": "pricelist",
+    "name": "Price list",
+    "description": "A menu, price list or services with prices, grouped by category.",
+    "variants": [
+        {
+            "value": "menu",
+            "label": "Menu with dotted lines"
+        },
+        {
+            "value": "cards",
+            "label": "Cards"
+        },
+        {
+            "value": "rows",
+            "label": "Simple rows"
+        }
+    ],
+    "props": [
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Intro",
+            "kind": "textarea",
+            "max": 400
+        },
+        {
+            "key": "note",
+            "label": "Note",
+            "kind": "text",
+            "max": 160,
+            "hint": "Shown under the list, e.g. taxes or allergens."
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
+    ],
+    "items": {
+        "label": "Item",
+        "min": 1,
+        "max": 80,
+        "props": [
+            {
+                "key": "name",
+                "label": "Name",
+                "kind": "text",
+                "required": true,
+                "max": 80
+            },
+            {
+                "key": "description",
+                "label": "Description",
+                "kind": "textarea",
+                "max": 300
+            },
+            {
+                "key": "price",
+                "label": "Price",
+                "kind": "text",
+                "max": 30
+            },
+            {
+                "key": "category",
+                "label": "Category",
+                "kind": "text",
+                "max": 60,
+                "hint": "Items with the same category are grouped."
+            },
+            {
+                "key": "tag",
+                "label": "Tag",
+                "kind": "text",
+                "max": 24,
+                "hint": "e.g. Popular, Vegan, New"
+            }
+        ]
+    }
+}

@@ -1,0 +1,79 @@
+{
+    "type": "faq",
+    "name": "Questions",
+    "description": "Frequently asked questions that open on tap.",
+    "variants": [
+        {
+            "value": "split",
+            "label": "Heading beside the questions"
+        },
+        {
+            "value": "centered",
+            "label": "Centered"
+        }
+    ],
+    "props": [
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Intro",
+            "kind": "textarea",
+            "max": 400
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
+    ],
+    "items": {
+        "label": "Question",
+        "min": 1,
+        "max": 30,
+        "props": [
+            {
+                "key": "question",
+                "label": "Question",
+                "kind": "text",
+                "required": true,
+                "max": 160
+            },
+            {
+                "key": "answer",
+                "label": "Answer",
+                "kind": "textarea",
+                "required": true,
+                "max": 1500
+            }
+        ]
+    }
+}

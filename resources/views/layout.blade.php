@@ -55,13 +55,19 @@
     </main>
 
     <footer class="pie-footer">
-        <div class="pie-wrap pie-footer-inner">
-            <p>{{ $doc->get('footer.text') ?: '© '.date('Y').' '.$siteName }}</p>
-            @if ($social)
-                <nav>
-                    @foreach ($social as $link)<a href="{{ $link['href'] }}" target="_blank" rel="noopener">{{ $link['label'] }}</a>@endforeach
-                </nav>
-            @endif
+        <div class="pie-wrap">
+            <div class="pie-footer-inner">
+                <div>
+                    <p class="pie-footer-brand">{{ $siteName }}</p>
+                    @if ($doc->get('footer.text'))<p>{{ $doc->get('footer.text') }}</p>@endif
+                </div>
+                @if ($social)
+                    <nav>
+                        @foreach ($social as $link)<a href="{{ $link['href'] }}" @if ($link['external']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>@endforeach
+                    </nav>
+                @endif
+            </div>
+            <p class="pie-footer-legal">© {{ date('Y') }} {{ $siteName }}</p>
         </div>
     </footer>
 </body>

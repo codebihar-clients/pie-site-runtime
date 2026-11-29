@@ -1,17 +1,77 @@
 {
     "type": "text",
     "name": "Text",
-    "description": "A heading with paragraphs, for an about section or a story.",
+    "description": "A heading with paragraphs, for your story or an about section.",
     "variants": [
-        { "value": "left", "label": "Left aligned" },
-        { "value": "center", "label": "Centered" },
-        { "value": "image", "label": "With an image" }
+        {
+            "value": "left",
+            "label": "Left aligned"
+        },
+        {
+            "value": "center",
+            "label": "Centered"
+        },
+        {
+            "value": "image",
+            "label": "With a photo on the right"
+        },
+        {
+            "value": "image-left",
+            "label": "With a photo on the left"
+        }
     ],
     "props": [
-        { "key": "eyebrow", "label": "Small label", "kind": "text", "max": 40 },
-        { "key": "heading", "label": "Heading", "kind": "text", "max": 120 },
-        { "key": "body", "label": "Text", "kind": "textarea", "max": 6000, "hint": "Leave an empty line between paragraphs." },
-        { "key": "image", "label": "Image", "kind": "image" },
-        { "key": "link", "label": "Button", "kind": "link" }
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "body",
+            "label": "Text",
+            "kind": "textarea",
+            "max": 6000,
+            "hint": "Leave an empty line between paragraphs."
+        },
+        {
+            "key": "image",
+            "label": "Photo",
+            "kind": "image"
+        },
+        {
+            "key": "link",
+            "label": "Button",
+            "kind": "link"
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
     ]
 }

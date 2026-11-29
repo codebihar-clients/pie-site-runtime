@@ -1,0 +1,90 @@
+{
+    "type": "testimonials",
+    "name": "Testimonials",
+    "description": "What clients or customers say about you.",
+    "variants": [
+        {
+            "value": "grid",
+            "label": "Cards"
+        },
+        {
+            "value": "single",
+            "label": "One large quote"
+        }
+    ],
+    "props": [
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Intro",
+            "kind": "textarea",
+            "max": 400
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
+    ],
+    "items": {
+        "label": "Quote",
+        "min": 1,
+        "max": 12,
+        "props": [
+            {
+                "key": "quote",
+                "label": "Quote",
+                "kind": "textarea",
+                "required": true,
+                "max": 600
+            },
+            {
+                "key": "name",
+                "label": "Name",
+                "kind": "text",
+                "required": true,
+                "max": 80
+            },
+            {
+                "key": "role",
+                "label": "Role or company",
+                "kind": "text",
+                "max": 80
+            },
+            {
+                "key": "photo",
+                "label": "Photo",
+                "kind": "image"
+            }
+        ]
+    }
+}

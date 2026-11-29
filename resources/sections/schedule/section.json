@@ -1,0 +1,99 @@
+{
+    "type": "schedule",
+    "name": "Schedule",
+    "description": "A programme or agenda with times.",
+    "variants": [
+        {
+            "value": "list",
+            "label": "Agenda"
+        }
+    ],
+    "props": [
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Intro",
+            "kind": "textarea",
+            "max": 400
+        },
+        {
+            "key": "date",
+            "label": "Date",
+            "kind": "text",
+            "max": 60
+        },
+        {
+            "key": "location",
+            "label": "Place",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
+    ],
+    "items": {
+        "label": "Entry",
+        "min": 1,
+        "max": 40,
+        "props": [
+            {
+                "key": "time",
+                "label": "Time",
+                "kind": "text",
+                "required": true,
+                "max": 30
+            },
+            {
+                "key": "title",
+                "label": "Title",
+                "kind": "text",
+                "required": true,
+                "max": 120
+            },
+            {
+                "key": "text",
+                "label": "Details",
+                "kind": "textarea",
+                "max": 300
+            },
+            {
+                "key": "speaker",
+                "label": "Speaker or host",
+                "kind": "text",
+                "max": 80
+            }
+        ]
+    }
+}

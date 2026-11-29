@@ -1,0 +1,94 @@
+{
+    "type": "team",
+    "name": "Team",
+    "description": "The people behind the business.",
+    "variants": [
+        {
+            "value": "grid",
+            "label": "Photos in a grid"
+        },
+        {
+            "value": "list",
+            "label": "List with bios"
+        }
+    ],
+    "props": [
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Intro",
+            "kind": "textarea",
+            "max": 400
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
+    ],
+    "items": {
+        "label": "Person",
+        "min": 1,
+        "max": 24,
+        "props": [
+            {
+                "key": "name",
+                "label": "Name",
+                "kind": "text",
+                "required": true,
+                "max": 80
+            },
+            {
+                "key": "role",
+                "label": "Role",
+                "kind": "text",
+                "max": 80
+            },
+            {
+                "key": "bio",
+                "label": "Short bio",
+                "kind": "textarea",
+                "max": 400
+            },
+            {
+                "key": "photo",
+                "label": "Photo",
+                "kind": "image"
+            },
+            {
+                "key": "link",
+                "label": "Link",
+                "kind": "link"
+            }
+        ]
+    }
+}

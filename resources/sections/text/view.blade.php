@@ -1,28 +1,32 @@
 @php
-    $variant = in_array($variant, ['left', 'center', 'image'], true) ? $variant : 'left';
-    $hasImage = $variant === 'image' && \Piehost\SiteRuntime\Safe::image($props['image'] ?? null) !== null;
+    $variant = in_array($variant, ['left', 'center', 'image', 'image-left'], true) ? $variant : 'left';
+    $withImage = in_array($variant, ['image', 'image-left'], true);
 @endphp
 @once
 <style>
-.pie-text-body{max-width:720px;font-size:18px}
-.pie-text-center{text-align:center}
-.pie-text-center .pie-text-body{margin:0 auto}
-.pie-text-center .pie-actions{justify-content:center}
-.pie-text-split{display:grid;gap:40px;align-items:center}
-@media (min-width:860px){.pie-text-split{grid-template-columns:1fr 1fr}}
-.pie-text-split .pie-media{aspect-ratio:4/3}
+.pie-text-body{font-size:18px;line-height:1.75}
+.pie-text-body p{color:color-mix(in srgb,var(--t-fg) 82%,var(--t-bg))}
+.pie-text-left .pie-text-inner,.pie-text-center .pie-text-inner{max-width:760px}
+.pie-text-center .pie-text-inner{margin:0 auto;text-align:center}
+.pie-text-center .pie-eyebrow,.pie-text-center .pie-actions{justify-content:center}
+.pie-text-split{display:grid;gap:clamp(36px,5vw,80px);align-items:center}
+@media (min-width:900px){.pie-text-split{grid-template-columns:1fr 1fr}.pie-text-image-left .pie-text-split>.pie-media{order:-1}}
 </style>
 @endonce
 <div class="pie-wrap pie-text-{{ $variant }}">
-    <div class="{{ $hasImage ? 'pie-text-split' : '' }}">
-        <div class="pie-text-body">
+    <div class="{{ $withImage ? 'pie-text-split' : '' }}">
+        <div class="pie-text-inner">
             @if (! empty($props['eyebrow']))<p class="pie-eyebrow">{{ $props['eyebrow'] }}</p>@endif
             @if (! empty($props['heading']))<h2>{{ $props['heading'] }}</h2>@endif
-            @foreach (\Piehost\SiteRuntime\Safe::paragraphs($props['body'] ?? '') as $paragraph)
-                <p>{!! nl2br(e($paragraph)) !!}</p>
-            @endforeach
+            <div class="pie-text-body">
+                @foreach (\Piehost\SiteRuntime\Safe::paragraphs($props['body'] ?? '') as $paragraph)
+                    <p>{!! nl2br(e($paragraph)) !!}</p>
+                @endforeach
+            </div>
             @if (! empty($props['link']))<div class="pie-actions">@include('pie::partials.link', ['link' => $props['link']])</div>@endif
         </div>
-        @if ($hasImage)<div class="pie-media">@include('pie::partials.image', ['image' => $props['image'], 'sizes' => '(min-width: 860px) 50vw, 100vw'])</div>@endif
+        @if ($withImage)
+            @include('pie::partials.media', ['image' => $props['image'] ?? null, 'ratio' => '4/5', 'sizes' => '(min-width: 900px) 50vw, 100vw'])
+        @endif
     </div>
 </div>

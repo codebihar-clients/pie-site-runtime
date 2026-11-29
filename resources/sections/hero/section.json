@@ -1,18 +1,89 @@
 {
     "type": "hero",
     "name": "Hero",
-    "description": "Big headline at the top of a page, with an image and buttons.",
+    "description": "The big opening of a page: headline, text, buttons and a photo.",
     "variants": [
-        { "value": "split", "label": "Image beside text" },
-        { "value": "cover", "label": "Full background image" },
-        { "value": "centered", "label": "Centered text" }
+        {
+            "value": "split",
+            "label": "Text beside a photo"
+        },
+        {
+            "value": "cover",
+            "label": "Full-width background photo"
+        },
+        {
+            "value": "centered",
+            "label": "Centered with a wide photo"
+        },
+        {
+            "value": "minimal",
+            "label": "Big type, no photo"
+        }
     ],
     "props": [
-        { "key": "eyebrow", "label": "Small label", "kind": "text", "max": 40 },
-        { "key": "heading", "label": "Heading", "kind": "text", "required": true, "max": 120 },
-        { "key": "text", "label": "Text", "kind": "textarea", "max": 400 },
-        { "key": "image", "label": "Image", "kind": "image" },
-        { "key": "primary", "label": "Main button", "kind": "link" },
-        { "key": "secondary", "label": "Second button", "kind": "link" }
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "required": true,
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Text",
+            "kind": "textarea",
+            "max": 400
+        },
+        {
+            "key": "image",
+            "label": "Photo",
+            "kind": "image"
+        },
+        {
+            "key": "primary",
+            "label": "Main button",
+            "kind": "link"
+        },
+        {
+            "key": "secondary",
+            "label": "Second button",
+            "kind": "link"
+        },
+        {
+            "key": "note",
+            "label": "Small note",
+            "kind": "text",
+            "max": 80,
+            "hint": "Shown under the buttons, e.g. opening times."
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
     ]
 }

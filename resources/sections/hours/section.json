@@ -1,0 +1,86 @@
+{
+    "type": "hours",
+    "name": "Opening hours",
+    "description": "When you are open, day by day.",
+    "variants": [
+        {
+            "value": "card",
+            "label": "Card beside text"
+        },
+        {
+            "value": "list",
+            "label": "Simple list"
+        }
+    ],
+    "props": [
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Intro",
+            "kind": "textarea",
+            "max": 400
+        },
+        {
+            "key": "note",
+            "label": "Note",
+            "kind": "text",
+            "max": 160,
+            "hint": "e.g. Closed on public holidays."
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
+    ],
+    "items": {
+        "label": "Day",
+        "min": 1,
+        "max": 14,
+        "props": [
+            {
+                "key": "days",
+                "label": "Day or days",
+                "kind": "text",
+                "required": true,
+                "max": 40
+            },
+            {
+                "key": "time",
+                "label": "Hours",
+                "kind": "text",
+                "required": true,
+                "max": 60
+            }
+        ]
+    }
+}

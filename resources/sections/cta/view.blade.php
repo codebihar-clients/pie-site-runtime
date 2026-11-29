@@ -1,19 +1,27 @@
-@php $variant = $variant === 'card' ? 'card' : 'band'; @endphp
+@php $variant = in_array($variant, ['band', 'split', 'card'], true) ? $variant : 'band'; @endphp
 @once
 <style>
-.pie-cta:has(.pie-cta-band){background:var(--pie-primary);color:var(--pie-on-primary)}
-.pie-cta-band .pie-btn{background:var(--pie-on-primary);color:var(--pie-primary);border-color:var(--pie-on-primary)}
-.pie-cta-inner{text-align:center;max-width:720px;margin:0 auto}
-.pie-cta-inner .pie-actions{justify-content:center}
-.pie-cta-card .pie-cta-box{background:var(--pie-surface);border-radius:var(--pie-radius);padding:clamp(28px,6vw,56px);border:1px solid rgba(0,0,0,.08)}
+.pie-cta-band{text-align:center;max-width:820px;margin:0 auto}
+.pie-cta-band .pie-actions{justify-content:center}
+.pie-cta-band h2{font-size:clamp(34px,5vw,60px)}
+.pie-cta-split{display:grid;gap:28px;align-items:end}
+@media (min-width:860px){.pie-cta-split{grid-template-columns:1.4fr auto}.pie-cta-split .pie-actions{margin-top:0}}
+.pie-cta-card{background:var(--t-card);border:1px solid var(--t-line);border-radius:calc(var(--pie-radius) * 1.4);padding:clamp(32px,6vw,72px);display:grid;gap:28px;align-items:center}
+@media (min-width:860px){.pie-cta-card{grid-template-columns:1.4fr auto}.pie-cta-card .pie-actions{margin-top:0}}
+.pie-cta p{color:var(--t-muted);font-size:clamp(17px,1.5vw,20px);margin:0;max-width:56ch}
+.pie-cta-band p{margin:0 auto}
+.pie-cta h2{margin-bottom:.3em}
 </style>
 @endonce
-<div class="pie-wrap pie-cta-{{ $variant }}">
-    <div class="{{ $variant === 'card' ? 'pie-cta-box' : '' }}">
-        <div class="pie-cta-inner">
+<div class="pie-wrap">
+    <div class="pie-cta-{{ $variant }}">
+        <div>
             <h2>{{ $props['heading'] ?? '' }}</h2>
-            @if (! empty($props['text']))<p style="opacity:.85">{{ $props['text'] }}</p>@endif
-            <div class="pie-actions">@include('pie::partials.link', ['link' => $props['link'] ?? null])</div>
+            @if (! empty($props['text']))<p>{{ $props['text'] }}</p>@endif
+        </div>
+        <div class="pie-actions">
+            @include('pie::partials.link', ['link' => $props['link'] ?? null])
+            @include('pie::partials.link', ['link' => $props['secondary'] ?? null, 'class' => 'pie-btn pie-btn-ghost'])
         </div>
     </div>
 </div>

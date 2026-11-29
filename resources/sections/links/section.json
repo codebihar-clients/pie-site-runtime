@@ -1,0 +1,73 @@
+{
+    "type": "links",
+    "name": "Link list",
+    "description": "A column of big buttons, like a link-in-bio page.",
+    "variants": [
+        {
+            "value": "stack",
+            "label": "Stacked buttons"
+        }
+    ],
+    "props": [
+        {
+            "key": "image",
+            "label": "Photo or logo",
+            "kind": "image"
+        },
+        {
+            "key": "heading",
+            "label": "Name",
+            "kind": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "text",
+            "label": "Short bio",
+            "kind": "textarea",
+            "max": 300
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
+    ],
+    "items": {
+        "label": "Link",
+        "min": 1,
+        "max": 20,
+        "props": [
+            {
+                "key": "link",
+                "label": "Link",
+                "kind": "link",
+                "required": true
+            },
+            {
+                "key": "text",
+                "label": "Subtitle",
+                "kind": "text",
+                "max": 80
+            }
+        ]
+    }
+}

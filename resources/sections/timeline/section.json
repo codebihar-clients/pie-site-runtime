@@ -1,0 +1,87 @@
+{
+    "type": "timeline",
+    "name": "Timeline",
+    "description": "Experience, education or milestones in order.",
+    "variants": [
+        {
+            "value": "list",
+            "label": "Timeline"
+        }
+    ],
+    "props": [
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Intro",
+            "kind": "textarea",
+            "max": 400
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
+    ],
+    "items": {
+        "label": "Entry",
+        "min": 1,
+        "max": 30,
+        "props": [
+            {
+                "key": "period",
+                "label": "When",
+                "kind": "text",
+                "required": true,
+                "max": 40
+            },
+            {
+                "key": "title",
+                "label": "Title",
+                "kind": "text",
+                "required": true,
+                "max": 120
+            },
+            {
+                "key": "org",
+                "label": "Organisation",
+                "kind": "text",
+                "max": 80
+            },
+            {
+                "key": "text",
+                "label": "Details",
+                "kind": "textarea",
+                "max": 600
+            }
+        ]
+    }
+}

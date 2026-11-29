@@ -1,25 +1,92 @@
 {
     "type": "features",
     "name": "Features",
-    "description": "A set of services, benefits or features, each with a title and text.",
+    "description": "Services, benefits or highlights, each with a title and short text.",
     "variants": [
-        { "value": "grid", "label": "Cards in a grid" },
-        { "value": "list", "label": "Simple list" }
+        {
+            "value": "grid",
+            "label": "Cards"
+        },
+        {
+            "value": "split",
+            "label": "Heading beside a list"
+        },
+        {
+            "value": "numbered",
+            "label": "Numbered list"
+        }
     ],
     "props": [
-        { "key": "eyebrow", "label": "Small label", "kind": "text", "max": 40 },
-        { "key": "heading", "label": "Heading", "kind": "text", "max": 120 },
-        { "key": "text", "label": "Intro", "kind": "textarea", "max": 400 }
+        {
+            "key": "eyebrow",
+            "label": "Small label",
+            "kind": "text",
+            "max": 40
+        },
+        {
+            "key": "heading",
+            "label": "Heading",
+            "kind": "text",
+            "max": 120
+        },
+        {
+            "key": "text",
+            "label": "Intro",
+            "kind": "textarea",
+            "max": 400
+        },
+        {
+            "key": "tone",
+            "label": "Background",
+            "kind": "select",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "Page"
+                },
+                {
+                    "value": "alt",
+                    "label": "Subtle"
+                },
+                {
+                    "value": "inverse",
+                    "label": "Dark"
+                },
+                {
+                    "value": "primary",
+                    "label": "Brand colour"
+                }
+            ]
+        }
     ],
     "items": {
-        "label": "Feature",
+        "label": "Item",
         "min": 1,
         "max": 12,
         "props": [
-            { "key": "title", "label": "Title", "kind": "text", "required": true, "max": 80 },
-            { "key": "text", "label": "Text", "kind": "textarea", "max": 400 },
-            { "key": "image", "label": "Image", "kind": "image" },
-            { "key": "link", "label": "Link", "kind": "link" }
+            {
+                "key": "title",
+                "label": "Title",
+                "kind": "text",
+                "required": true,
+                "max": 80
+            },
+            {
+                "key": "text",
+                "label": "Text",
+                "kind": "textarea",
+                "max": 400
+            },
+            {
+                "key": "image",
+                "label": "Photo",
+                "kind": "image"
+            },
+            {
+                "key": "link",
+                "label": "Link",
+                "kind": "link"
+            }
         ]
     }
 }

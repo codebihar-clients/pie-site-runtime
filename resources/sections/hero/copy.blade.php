@@ -7,3 +7,4 @@
         @include('pie::partials.link', ['link' => $props['secondary'] ?? null, 'class' => 'pie-btn pie-btn-ghost'])
     </div>
 @endif
+@if (! empty($props['note']))<p class="pie-hero-note">{{ $props['note'] }}</p>@endif

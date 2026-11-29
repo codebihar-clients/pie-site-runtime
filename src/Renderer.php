@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\View;
 // Renders one page of a document, with editor attributes when $editing.
 class Renderer
 {
+    // Section backgrounds, every section schema offers them as its `tone` prop.
+    public const TONES = ['default', 'alt', 'inverse', 'primary'];
+
     public function __construct(private Document $document, private bool $editing = false) {}
 
     public function page(array $page): string
@@ -45,7 +48,8 @@ class Renderer
         ])->render();
 
         $id = preg_replace('/[^A-Za-z0-9_-]/', '', (string) ($section['id'] ?? ''));
-        $attrs = 'id="'.e($id).'" class="pie-section pie-'.$type.'"';
+        $tone = in_array($section['props']['tone'] ?? null, self::TONES, true) ? $section['props']['tone'] : 'default';
+        $attrs = 'id="'.e($id).'" class="pie-section pie-'.$type.' pie-tone-'.$tone.'"';
         if ($this->editing) {
             $attrs .= ' data-pie-section="'.e($id).'" data-pie-type="'.e($type).'"';
         }
