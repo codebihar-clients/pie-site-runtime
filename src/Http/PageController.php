@@ -11,7 +11,7 @@ class PageController
 {
     public function __invoke(Request $request): Response
     {
-        $document = Document::published();
+        $document = Document::forHost($request->getHost());
         if (! $document) {
             return response()->view('pie::setup');
         }

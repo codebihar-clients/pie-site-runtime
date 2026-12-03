@@ -1,6 +1,9 @@
 <?php
 
 return [
+    // "single": one site, read from the mounted Secret. "shared": many free sites in one pod, picked by host.
+    'mode' => env('PIE_SITE_MODE', 'single'),
+
     // Published document, a key of the app's k8s Secret mounted as a folder, updated in place on publish.
     'document_path' => env('PIE_SITE_DOCUMENT', '/pie/secrets/site-document'),
 
@@ -9,4 +12,13 @@ return [
 
     // Shared with Pie.host, signs editor preview requests.
     'render_secret' => env('PIE_RENDER_SECRET'),
+
+    'shared' => [
+        'source_url' => env('PIE_SITE_SOURCE_URL', 'https://piehost.com/api/internal/piesite/document'),
+        'source_secret' => env('PIE_SITE_SOURCE_SECRET'),
+        'cache_path' => storage_path('app/pie-sites'),
+        // Seconds before a cached document is checked again, about as long as a Secret update takes.
+        'ttl' => (int) env('PIE_SITE_CACHE_TTL', 60),
+        'timeout' => 3,
+    ],
 ];

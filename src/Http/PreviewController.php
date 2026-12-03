@@ -34,9 +34,9 @@ class PreviewController
     }
 
     // Lets Pie.host see which published version the pod is serving.
-    public function status(): JsonResponse
+    public function status(Request $request): JsonResponse
     {
-        return response()->json(['version' => Document::published()?->version()])
+        return response()->json(['version' => Document::forHost($request->getHost())?->version()])
             ->header('Cache-Control', 'no-store');
     }
 }

@@ -11,6 +11,12 @@ class Document
 
     public function __construct(public readonly array $data) {}
 
+    // The document this request should render: by host in shared mode, the mounted one otherwise.
+    public static function forHost(string $host): ?self
+    {
+        return config('site-runtime.mode') === 'shared' ? SharedSource::document($host) : self::published();
+    }
+
     // Published document, re-read only when the mounted file changes.
     public static function published(): ?self
     {
