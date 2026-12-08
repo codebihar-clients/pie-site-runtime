@@ -43,7 +43,12 @@
             .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
             .then(function (r) {
                 if (!r.ok) return fail(r.data && r.data.message ? r.data.message : 'Your editing session has ended.');
-                try { sessionStorage.setItem(key, r.data.token); } catch (e) {}
+                try {
+                    sessionStorage.setItem(key, r.data.token);
+                    // Pages of this site now show the owner's Edit button in this browser.
+                    localStorage.setItem('pie-owner', JSON.stringify({ site: r.data.site.uuid }));
+                    sessionStorage.removeItem('pie-owner-hidden');
+                } catch (e) {}
                 window.PieEditor = { api: api, token: r.data.token, session: r.data };
 
                 var css = document.createElement('link');

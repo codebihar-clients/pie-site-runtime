@@ -67,5 +67,8 @@
             <p class="pie-footer-legal">© {{ date('Y') }} {{ $siteName }}</p>
         </div>
     </footer>
+    @unless ($editing)
+        @include('pie::partials.owner-button')
+    @endunless
 </body>
 </html>

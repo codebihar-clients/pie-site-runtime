@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Piehost\SiteRuntime\Http\EditController;
+use Piehost\SiteRuntime\Http\OwnerController;
 use Piehost\SiteRuntime\Http\PageController;
 use Piehost\SiteRuntime\Http\PreviewController;
 
@@ -36,6 +37,7 @@ class SiteRuntimeServiceProvider extends ServiceProvider
             Route::post('/__pie/render', [PreviewController::class, 'render']);
             Route::get('/__pie/status', [PreviewController::class, 'status']);
             Route::get('/__pie/edit', EditController::class);
+            Route::get('/__pie/owner', OwnerController::class);
 
             if (! array_key_exists('/', Route::getRoutes()->get('GET'))) {
                 Route::get('/', PageController::class);
