@@ -17,24 +17,24 @@
 @endonce
 <div class="pie-wrap">
     @if ($variant === 'single' && $items)
-        @php $item = $items[0]; $photo = \Piehost\SiteRuntime\Safe::image($item['photo'] ?? null); @endphp
+        @php $i = 0; $item = $items[0]; $photo = \Piehost\SiteRuntime\Safe::image($item['photo'] ?? null); @endphp
         <figure class="pie-quote-single" style="margin:0 auto">
-            <blockquote>{{ $item['quote'] ?? '' }}</blockquote>
+            <blockquote @pieField("items.$i.quote")>{{ $item['quote'] ?? '' }}</blockquote>
             <figcaption class="pie-quote-by">
-                @if ($photo)<img src="{{ $photo['src'] }}" alt="">@endif
-                <div><strong>{{ $item['name'] ?? '' }}</strong>@if (! empty($item['role']))<span>{{ $item['role'] }}</span>@endif</div>
+                @if ($photo)<img src="{{ $photo['src'] }}" alt=""@pieField("items.$i.photo")>@endif
+                <div><strong @pieField("items.$i.name")>{{ $item['name'] ?? '' }}</strong>@if (! empty($item['role']))<span @pieField("items.$i.role")>{{ $item['role'] }}</span>@endif</div>
             </figcaption>
         </figure>
     @else
         @include('pie::partials.head', ['props' => $props])
         <div class="pie-grid" style="--pie-min:300px">
-            @foreach ($items as $item)
+            @foreach ($items as $i => $item)
                 @php $photo = \Piehost\SiteRuntime\Safe::image($item['photo'] ?? null); @endphp
                 <figure class="pie-card pie-quote" style="margin:0">
-                    <blockquote>{{ $item['quote'] ?? '' }}</blockquote>
+                    <blockquote @pieField("items.$i.quote")>{{ $item['quote'] ?? '' }}</blockquote>
                     <figcaption class="pie-quote-by">
-                        @if ($photo)<img src="{{ $photo['src'] }}" alt="" loading="lazy">@endif
-                        <div><strong>{{ $item['name'] ?? '' }}</strong>@if (! empty($item['role']))<span>{{ $item['role'] }}</span>@endif</div>
+                        @if ($photo)<img src="{{ $photo['src'] }}" alt="" loading="lazy"@pieField("items.$i.photo")>@endif
+                        <div><strong @pieField("items.$i.name")>{{ $item['name'] ?? '' }}</strong>@if (! empty($item['role']))<span @pieField("items.$i.role")>{{ $item['role'] }}</span>@endif</div>
                     </figcaption>
                 </figure>
             @endforeach

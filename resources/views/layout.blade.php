@@ -5,9 +5,9 @@
     $title = trim((string) ($seo['title'] ?? '')) ?: trim(($page['title'] ?? '').($siteName ? ' | '.$siteName : ''), ' |');
     $ogImage = Safe::image($seo['image'] ?? null);
     $logo = Safe::image($doc->get('nav.logo'));
-    $navLinks = array_values(array_filter(array_map([Safe::class, 'link'], (array) $doc->get('nav.links', []))));
+    $navLinks = array_filter(array_map([Safe::class, 'link'], (array) $doc->get('nav.links', [])));
     $navCta = Safe::link($doc->get('nav.cta'));
-    $social = array_values(array_filter(array_map([Safe::class, 'link'], (array) $doc->get('footer.social', []))));
+    $social = array_filter(array_map([Safe::class, 'link'], (array) $doc->get('footer.social', [])));
     $fonts = $theme->googleFontsUrl();
 @endphp
 <!doctype html>
@@ -26,25 +26,22 @@
     @endif
     <style>{!! $theme->css() !!}</style>
     <style>{!! \Piehost\SiteRuntime\Theme::baseCss() !!}</style>
-    @if ($editing)
-        <style>[data-pie-section]{cursor:pointer}[data-pie-section]:hover{outline:2px dashed var(--pie-primary);outline-offset:-2px}</style>
-    @endif
 </head>
 <body>
     <header class="pie-nav">
         <div class="pie-wrap pie-nav-inner">
             <a href="/" class="pie-brand">
-                @if ($logo)<img src="{{ $logo['src'] }}" alt="{{ $logo['alt'] ?: $siteName }}" height="36">@endif
-                <span>{{ $siteName }}</span>
+                @if ($logo)<img src="{{ $logo['src'] }}" alt="{{ $logo['alt'] ?: $siteName }}" height="36"@pieField('nav.logo')>@endif
+                <span @pieField('site.name')>{{ $siteName }}</span>
             </a>
             @if ($navLinks || $navCta)
                 <input type="checkbox" id="pie-menu" class="pie-menu-toggle" aria-label="Menu">
                 <label for="pie-menu" class="pie-menu-button" aria-hidden="true"><span></span></label>
                 <nav class="pie-nav-links">
-                    @foreach ($navLinks as $link)
-                        <a href="{{ $link['href'] }}" @if ($link['external']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
+                    @foreach ($navLinks as $i => $link)
+                        <a href="{{ $link['href'] }}" @if ($link['external']) target="_blank" rel="noopener" @endif @pieField("nav.links.$i")>{{ $link['label'] }}</a>
                     @endforeach
-                    @if ($navCta)<a class="pie-btn" href="{{ $navCta['href'] }}">{{ $navCta['label'] }}</a>@endif
+                    @if ($navCta)<a class="pie-btn" href="{{ $navCta['href'] }}"@pieField('nav.cta')>{{ $navCta['label'] }}</a>@endif
                 </nav>
             @endif
         </div>
@@ -58,12 +55,12 @@
         <div class="pie-wrap">
             <div class="pie-footer-inner">
                 <div>
-                    <p class="pie-footer-brand">{{ $siteName }}</p>
-                    @if ($doc->get('footer.text'))<p>{{ $doc->get('footer.text') }}</p>@endif
+                    <p class="pie-footer-brand"@pieField('site.name')>{{ $siteName }}</p>
+                    @if ($doc->get('footer.text'))<p @pieField('footer.text')>{{ $doc->get('footer.text') }}</p>@endif
                 </div>
                 @if ($social)
                     <nav>
-                        @foreach ($social as $link)<a href="{{ $link['href'] }}" @if ($link['external']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>@endforeach
+                        @foreach ($social as $i => $link)<a href="{{ $link['href'] }}" @if ($link['external']) target="_blank" rel="noopener" @endif @pieField("footer.social.$i")>{{ $link['label'] }}</a>@endforeach
                     </nav>
                 @endif
             </div>

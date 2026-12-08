@@ -1,8 +1,8 @@
 @php
     $variant = in_array($variant, ['menu', 'cards', 'rows'], true) ? $variant : 'menu';
     $groups = [];
-    foreach ($items as $item) {
-        $groups[trim((string) ($item['category'] ?? ''))][] = $item;
+    foreach ($items as $i => $item) {
+        $groups[trim((string) ($item['category'] ?? ''))][$i] = $item;
     }
 @endphp
 @once
@@ -33,33 +33,33 @@
                 @if ($category !== '')<h3>{{ $category }}</h3>@endif
                 @if ($variant === 'cards')
                     <div class="pie-price-cards">
-                        @foreach ($rows as $item)
+                        @foreach ($rows as $i => $item)
                             <div class="pie-card pie-price-card">
-                                <div class="pie-price-name">{{ $item['name'] ?? '' }}@if (! empty($item['tag']))<span class="pie-price-tag">{{ $item['tag'] }}</span>@endif</div>
-                                @if (! empty($item['description']))<p class="pie-price-desc">{{ $item['description'] }}</p>@endif
-                                @if (($item['price'] ?? '') !== '')<div class="pie-price-value">{{ $item['price'] }}</div>@endif
+                                <div class="pie-price-name"><span @pieField("items.$i.name")>{{ $item['name'] ?? '' }}</span>@if (! empty($item['tag']))<span class="pie-price-tag"@pieField("items.$i.tag")>{{ $item['tag'] }}</span>@endif</div>
+                                @if (! empty($item['description']))<p class="pie-price-desc"@pieField("items.$i.description")>{{ $item['description'] }}</p>@endif
+                                @if (($item['price'] ?? '') !== '')<div class="pie-price-value"@pieField("items.$i.price")>{{ $item['price'] }}</div>@endif
                             </div>
                         @endforeach
                     </div>
                 @elseif ($variant === 'rows')
                     <div class="pie-price-rows">
-                        @foreach ($rows as $item)
+                        @foreach ($rows as $i => $item)
                             <div>
-                                <span class="pie-price-name">{{ $item['name'] ?? '' }}@if (! empty($item['tag']))<span class="pie-price-tag">{{ $item['tag'] }}</span>@endif</span>
-                                <span class="pie-price-value">{{ $item['price'] ?? '' }}</span>
-                                @if (! empty($item['description']))<p class="pie-price-desc" style="grid-column:1/-1">{{ $item['description'] }}</p>@endif
+                                <span class="pie-price-name"><span @pieField("items.$i.name")>{{ $item['name'] ?? '' }}</span>@if (! empty($item['tag']))<span class="pie-price-tag"@pieField("items.$i.tag")>{{ $item['tag'] }}</span>@endif</span>
+                                <span class="pie-price-value"@pieField("items.$i.price")>{{ $item['price'] ?? '' }}</span>
+                                @if (! empty($item['description']))<p class="pie-price-desc" style="grid-column:1/-1"@pieField("items.$i.description")>{{ $item['description'] }}</p>@endif
                             </div>
                         @endforeach
                     </div>
                 @else
                     <div class="pie-price-menu">
-                        @foreach ($rows as $item)
+                        @foreach ($rows as $i => $item)
                             <div>
                                 <div class="pie-price-line">
-                                    <span class="pie-price-name">{{ $item['name'] ?? '' }}@if (! empty($item['tag']))<span class="pie-price-tag">{{ $item['tag'] }}</span>@endif</span>
-                                    @if (($item['price'] ?? '') !== '')<span class="pie-price-dots"></span><span class="pie-price-value">{{ $item['price'] }}</span>@endif
+                                    <span class="pie-price-name"><span @pieField("items.$i.name")>{{ $item['name'] ?? '' }}</span>@if (! empty($item['tag']))<span class="pie-price-tag"@pieField("items.$i.tag")>{{ $item['tag'] }}</span>@endif</span>
+                                    @if (($item['price'] ?? '') !== '')<span class="pie-price-dots"></span><span class="pie-price-value"@pieField("items.$i.price")>{{ $item['price'] }}</span>@endif
                                 </div>
-                                @if (! empty($item['description']))<p class="pie-price-desc">{{ $item['description'] }}</p>@endif
+                                @if (! empty($item['description']))<p class="pie-price-desc"@pieField("items.$i.description")>{{ $item['description'] }}</p>@endif
                             </div>
                         @endforeach
                     </div>
@@ -67,5 +67,5 @@
             </div>
         @endforeach
     </div>
-    @if (! empty($props['note']))<p class="pie-price-note">{{ $props['note'] }}</p>@endif
+    @if (! empty($props['note']))<p class="pie-price-note"@pieField('props.note')>{{ $props['note'] }}</p>@endif
 </div>

@@ -13,13 +13,13 @@
 <div class="pie-wrap">
     @include('pie::partials.head', ['props' => $props])
     <div class="pie-timeline">
-        @foreach ($items as $item)
+        @foreach ($items as $i => $item)
             <div class="pie-timeline-row">
-                <div class="pie-timeline-when">{{ $item['period'] ?? '' }}</div>
+                <div class="pie-timeline-when"@pieField("items.$i.period")>{{ $item['period'] ?? '' }}</div>
                 <div>
-                    <h3>{{ $item['title'] ?? '' }}</h3>
-                    @if (! empty($item['org']))<p class="pie-timeline-org">{{ $item['org'] }}</p>@endif
-                    @if (! empty($item['text']))<p>{{ $item['text'] }}</p>@endif
+                    <h3 @pieField("items.$i.title")>{{ $item['title'] ?? '' }}</h3>
+                    @if (! empty($item['org']))<p class="pie-timeline-org"@pieField("items.$i.org")>{{ $item['org'] }}</p>@endif
+                    @if (! empty($item['text']))<p @pieField("items.$i.text")>{{ $item['text'] }}</p>@endif
                 </div>
             </div>
         @endforeach

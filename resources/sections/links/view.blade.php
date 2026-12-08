@@ -15,15 +15,15 @@
 @endonce
 <div class="pie-wrap">
     <div class="pie-links-wrap">
-        <div class="pie-links-avatar">@if ($photo)<img src="{{ $photo['src'] }}" alt="">@else<div class="pie-art"></div>@endif</div>
-        <h1>{{ $props['heading'] ?? '' }}</h1>
-        @if (! empty($props['text']))<p>{{ $props['text'] }}</p>@endif
+        <div class="pie-links-avatar"@pieField('props.image')>@if ($photo)<img src="{{ $photo['src'] }}" alt="">@else<div class="pie-art"></div>@endif</div>
+        <h1 @pieField('props.heading')>{{ $props['heading'] ?? '' }}</h1>
+        @if (! empty($props['text']))<p @pieField('props.text')>{{ $props['text'] }}</p>@endif
         <div class="pie-links-list">
-            @foreach ($items as $item)
+            @foreach ($items as $i => $item)
                 @php $l = \Piehost\SiteRuntime\Safe::link($item['link'] ?? null); @endphp
                 @if ($l)
-                    <a href="{{ $l['href'] }}" @if ($l['external']) target="_blank" rel="noopener" @endif>
-                        <span>{{ $l['label'] }}@if (! empty($item['text']))<small>{{ $item['text'] }}</small>@endif</span>
+                    <a href="{{ $l['href'] }}" @if ($l['external']) target="_blank" rel="noopener" @endif @pieField("items.$i.link")>
+                        <span>{{ $l['label'] }}@if (! empty($item['text']))<small @pieField("items.$i.text")>{{ $item['text'] }}</small>@endif</span>
                     </a>
                 @endif
             @endforeach

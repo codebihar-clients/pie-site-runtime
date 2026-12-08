@@ -4,10 +4,10 @@
     $email = filter_var($props['email'] ?? '', FILTER_VALIDATE_EMAIL) ?: null;
     $phone = trim((string) ($props['phone'] ?? ''));
     $rows = array_filter([
-        'Email' => $email ? '<a href="mailto:'.e($email).'">'.e($email).'</a>' : null,
-        'Phone' => $phone !== '' ? '<a href="tel:'.e(preg_replace('/[^0-9+]/', '', $phone)).'">'.e($phone).'</a>' : null,
-        'Visit' => ! empty($props['address']) ? nl2br(e($props['address'])).($map ? '<br><a href="'.e($map).'" target="_blank" rel="noopener">Get directions</a>' : '') : null,
-        'Hours' => ! empty($props['hours']) ? nl2br(e($props['hours'])) : null,
+        'Email' => $email ? ['props.email', '<a href="mailto:'.e($email).'">'.e($email).'</a>'] : null,
+        'Phone' => $phone !== '' ? ['props.phone', '<a href="tel:'.e(preg_replace('/[^0-9+]/', '', $phone)).'">'.e($phone).'</a>'] : null,
+        'Visit' => ! empty($props['address']) ? ['props.address', nl2br(e($props['address'])).($map ? '<br><a href="'.e($map).'" target="_blank" rel="noopener">Get directions</a>' : '')] : null,
+        'Hours' => ! empty($props['hours']) ? ['props.hours', nl2br(e($props['hours']))] : null,
     ]);
 @endphp
 @once
@@ -33,12 +33,12 @@
             </div>
             <div>
                 @if ($variant === 'split')
-                    @include('pie::partials.media', ['image' => $props['image'] ?? null, 'ratio' => '4/3', 'sizes' => '(min-width: 900px) 50vw, 100vw'])
+                    @include('pie::partials.media', ['image' => $props['image'] ?? null, 'field' => 'props.image', 'ratio' => '4/3', 'sizes' => '(min-width: 900px) 50vw, 100vw'])
                     <div style="height:28px"></div>
                 @endif
                 @if ($rows)
                     <dl class="pie-contact-list">
-                        @foreach ($rows as $label => $html)<div><dt>{{ $label }}</dt><dd>{!! $html !!}</dd></div>@endforeach
+                        @foreach ($rows as $label => [$field, $html])<div><dt>{{ $label }}</dt><dd @pieField($field)>{!! $html !!}</dd></div>@endforeach
                     </dl>
                 @endif
             </div>

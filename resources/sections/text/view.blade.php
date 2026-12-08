@@ -16,17 +16,17 @@
 <div class="pie-wrap pie-text-{{ $variant }}">
     <div class="{{ $withImage ? 'pie-text-split' : '' }}">
         <div class="pie-text-inner">
-            @if (! empty($props['eyebrow']))<p class="pie-eyebrow">{{ $props['eyebrow'] }}</p>@endif
-            @if (! empty($props['heading']))<h2>{{ $props['heading'] }}</h2>@endif
-            <div class="pie-text-body">
+            @if (! empty($props['eyebrow']))<p class="pie-eyebrow"@pieField('props.eyebrow')>{{ $props['eyebrow'] }}</p>@endif
+            @if (! empty($props['heading']))<h2 @pieField('props.heading')>{{ $props['heading'] }}</h2>@endif
+            <div class="pie-text-body"@pieField('props.body')>
                 @foreach (\Piehost\SiteRuntime\Safe::paragraphs($props['body'] ?? '') as $paragraph)
                     <p>{!! nl2br(e($paragraph)) !!}</p>
                 @endforeach
             </div>
-            @if (! empty($props['link']))<div class="pie-actions">@include('pie::partials.link', ['link' => $props['link']])</div>@endif
+            @if (! empty($props['link']))<div class="pie-actions">@include('pie::partials.link', ['link' => $props['link'], 'field' => 'props.link'])</div>@endif
         </div>
         @if ($withImage)
-            @include('pie::partials.media', ['image' => $props['image'] ?? null, 'ratio' => '4/5', 'sizes' => '(min-width: 900px) 50vw, 100vw'])
+            @include('pie::partials.media', ['image' => $props['image'] ?? null, 'field' => 'props.image', 'ratio' => '4/5', 'sizes' => '(min-width: 900px) 50vw, 100vw'])
         @endif
     </div>
 </div>

@@ -13,6 +13,9 @@ return [
     // Shared with Pie.host, signs editor preview requests.
     'render_secret' => env('PIE_RENDER_SECRET'),
 
+    // Pie.host, the on-site editor (/__pie/edit) signs in and loads its files through it.
+    'editor_api' => rtrim((string) env('PIE_EDITOR_API', 'https://piehost.com'), '/'),
+
     'shared' => [
         'source_url' => env('PIE_SITE_SOURCE_URL', 'https://piehost.com/api/internal/piesite/document'),
         'source_secret' => env('PIE_SITE_SOURCE_SECRET'),

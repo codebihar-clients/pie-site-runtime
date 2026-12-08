@@ -16,18 +16,18 @@
     @include('pie::partials.head', ['props' => $props])
     @if (! empty($props['date']) || ! empty($props['location']))
         <div class="pie-schedule-meta">
-            @if (! empty($props['date']))<span>{{ $props['date'] }}</span>@endif
-            @if (! empty($props['location']))<span>{{ $props['location'] }}</span>@endif
+            @if (! empty($props['date']))<span @pieField('props.date')>{{ $props['date'] }}</span>@endif
+            @if (! empty($props['location']))<span @pieField('props.location')>{{ $props['location'] }}</span>@endif
         </div>
     @endif
     <div class="pie-agenda">
-        @foreach ($items as $item)
+        @foreach ($items as $i => $item)
             <div class="pie-agenda-row">
-                <div class="pie-agenda-time">{{ $item['time'] ?? '' }}</div>
+                <div class="pie-agenda-time"@pieField("items.$i.time")>{{ $item['time'] ?? '' }}</div>
                 <div>
-                    <h3>{{ $item['title'] ?? '' }}</h3>
-                    @if (! empty($item['text']))<p>{{ $item['text'] }}</p>@endif
-                    @if (! empty($item['speaker']))<p class="pie-agenda-host">{{ $item['speaker'] }}</p>@endif
+                    <h3 @pieField("items.$i.title")>{{ $item['title'] ?? '' }}</h3>
+                    @if (! empty($item['text']))<p @pieField("items.$i.text")>{{ $item['text'] }}</p>@endif
+                    @if (! empty($item['speaker']))<p class="pie-agenda-host"@pieField("items.$i.speaker")>{{ $item['speaker'] }}</p>@endif
                 </div>
             </div>
         @endforeach

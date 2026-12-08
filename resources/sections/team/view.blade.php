@@ -15,14 +15,14 @@
 <div class="pie-wrap">
     @include('pie::partials.head', ['props' => $props])
     <div class="pie-team-{{ $variant }}">
-        @foreach ($items as $item)
+        @foreach ($items as $i => $item)
             <div class="pie-person">
-                @include('pie::partials.media', ['image' => $item['photo'] ?? null, 'ratio' => '4/5', 'sizes' => '(min-width: 900px) 25vw, 50vw'])
+                @include('pie::partials.media', ['image' => $item['photo'] ?? null, 'field' => "items.$i.photo", 'ratio' => '4/5', 'sizes' => '(min-width: 900px) 25vw, 50vw'])
                 <div>
-                    <h3>{{ $item['name'] ?? '' }}</h3>
-                    @if (! empty($item['role']))<p class="pie-person-role">{{ $item['role'] }}</p>@endif
-                    @if (! empty($item['bio']))<p class="pie-person-bio">{{ $item['bio'] }}</p>@endif
-                    @if (! empty($item['link']))<div style="margin-top:10px">@include('pie::partials.link', ['link' => $item['link'], 'class' => 'pie-link'])</div>@endif
+                    <h3 @pieField("items.$i.name")>{{ $item['name'] ?? '' }}</h3>
+                    @if (! empty($item['role']))<p class="pie-person-role"@pieField("items.$i.role")>{{ $item['role'] }}</p>@endif
+                    @if (! empty($item['bio']))<p class="pie-person-bio"@pieField("items.$i.bio")>{{ $item['bio'] }}</p>@endif
+                    @if (! empty($item['link']))<div style="margin-top:10px">@include('pie::partials.link', ['link' => $item['link'], 'class' => 'pie-link', 'field' => "items.$i.link"])</div>@endif
                 </div>
             </div>
         @endforeach

@@ -5,5 +5,5 @@
         @if ($img['width']) width="{{ $img['width'] }}" @endif
         @if ($img['height']) height="{{ $img['height'] }}" @endif
         @if (! ($eager ?? false)) loading="lazy" @endif
-        decoding="async">
+        decoding="async"@pieField($field ?? '')>
 @endif

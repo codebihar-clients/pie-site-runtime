@@ -26,15 +26,15 @@
                 @php $img = \Piehost\SiteRuntime\Safe::image($item['image'] ?? null); @endphp
                 <article class="pie-card">
                     @if ($img)
-                        @include('pie::partials.media', ['image' => $item['image'], 'ratio' => '4/3', 'sizes' => '(min-width: 900px) 33vw, 100vw'])
+                        @include('pie::partials.media', ['image' => $item['image'], 'field' => "items.$i.image", 'ratio' => '4/3', 'sizes' => '(min-width: 900px) 33vw, 100vw'])
                     @endif
                     <div class="pie-card-body">
                         @if (! $img)
                             <span class="pie-feature-dot">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
                         @endif
-                        <h3>{{ $item['title'] ?? '' }}</h3>
-                        @if (! empty($item['text']))<p>{{ $item['text'] }}</p>@endif
-                        @include('pie::partials.link', ['link' => $item['link'] ?? null, 'class' => 'pie-link'])
+                        <h3 @pieField("items.$i.title")>{{ $item['title'] ?? '' }}</h3>
+                        @if (! empty($item['text']))<p @pieField("items.$i.text")>{{ $item['text'] }}</p>@endif
+                        @include('pie::partials.link', ['link' => $item['link'] ?? null, 'class' => 'pie-link', 'field' => "items.$i.link"])
                     </div>
                 </article>
             @endforeach
@@ -50,9 +50,9 @@
                         <span class="pie-feature-num">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
                     @endif
                     <div>
-                        <h3>{{ $item['title'] ?? '' }}</h3>
-                        @if (! empty($item['text']))<p>{{ $item['text'] }}</p>@endif
-                        @include('pie::partials.link', ['link' => $item['link'] ?? null, 'class' => 'pie-link'])
+                        <h3 @pieField("items.$i.title")>{{ $item['title'] ?? '' }}</h3>
+                        @if (! empty($item['text']))<p @pieField("items.$i.text")>{{ $item['text'] }}</p>@endif
+                        @include('pie::partials.link', ['link' => $item['link'] ?? null, 'class' => 'pie-link', 'field' => "items.$i.link"])
                     </div>
                 </div>
             @endforeach

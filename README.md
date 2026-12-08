@@ -6,6 +6,7 @@ Renders a Pie.host site document (theme, navigation, pages made of sections) ins
 - Built-in sections live in `resources/sections/<type>/` (`section.json` schema plus `view.blade.php`). Add your own in your app's `resources/sections/<type>/`, a type with the same name overrides the built-in one.
 - Your app's own routes always take priority over pages.
 - `POST /__pie/render` renders an editor preview, signed with `PIE_RENDER_SECRET`.
+- `GET /__pie/edit` is the on-site editor shell. It swaps the one-time `#code` from the Pie.host dashboard for an edit session (`PIE_EDITOR_API`, default https://piehost.com) and loads the editor from PieCDN. Previews render with editing markers: mark editable elements in a section view with `@pieField('props.heading')` or `@pieField("items.$i.title")` (paths relative to the section), always with a space or quote before the `@`. Only elements whose content is the plain value are edited inline, the rest open in the side panel.
 - Shared mode (`PIE_SITE_MODE=shared`, Pie.host's free sites): one app serves many sites, each request's document is fetched by host from `PIE_SITE_SOURCE_URL` with `PIE_SITE_SOURCE_SECRET`, cached in `storage/app/pie-sites` for `PIE_SITE_CACHE_TTL` seconds (default 60) and served from cache while Pie.host is unreachable.
 
 Licensed for use with Pie.host websites only.

@@ -16,12 +16,12 @@
 <div class="pie-wrap">
     <div class="pie-cta-{{ $variant }}">
         <div>
-            <h2>{{ $props['heading'] ?? '' }}</h2>
-            @if (! empty($props['text']))<p>{{ $props['text'] }}</p>@endif
+            <h2 @pieField('props.heading')>{{ $props['heading'] ?? '' }}</h2>
+            @if (! empty($props['text']))<p @pieField('props.text')>{{ $props['text'] }}</p>@endif
         </div>
         <div class="pie-actions">
-            @include('pie::partials.link', ['link' => $props['link'] ?? null])
-            @include('pie::partials.link', ['link' => $props['secondary'] ?? null, 'class' => 'pie-btn pie-btn-ghost'])
+            @include('pie::partials.link', ['link' => $props['link'] ?? null, 'field' => 'props.link'])
+            @include('pie::partials.link', ['link' => $props['secondary'] ?? null, 'class' => 'pie-btn pie-btn-ghost', 'field' => 'props.secondary'])
         </div>
     </div>
 </div>

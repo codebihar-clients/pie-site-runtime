@@ -17,10 +17,10 @@
 <div class="pie-wrap pie-faq-{{ $variant }}">
     @include('pie::partials.head', ['props' => $props, 'center' => $variant === 'centered'])
     <div class="pie-faq-list">
-        @foreach ($items as $item)
+        @foreach ($items as $i => $item)
             <details>
-                <summary>{{ $item['question'] ?? '' }}</summary>
-                <div class="pie-faq-answer">
+                <summary><span @pieField("items.$i.question")>{{ $item['question'] ?? '' }}</span></summary>
+                <div class="pie-faq-answer"@pieField("items.$i.answer")>
                     @foreach (\Piehost\SiteRuntime\Safe::paragraphs($item['answer'] ?? '') as $p)<p>{!! nl2br(e($p)) !!}</p>@endforeach
                 </div>
             </details>

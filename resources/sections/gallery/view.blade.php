@@ -1,6 +1,6 @@
 @php
     $variant = in_array($variant, ['grid', 'mosaic', 'wide'], true) ? $variant : 'grid';
-    $photos = array_values(array_filter($items, fn ($i) => \Piehost\SiteRuntime\Safe::image($i['image'] ?? null)));
+    $photos = array_filter($items, fn ($i) => \Piehost\SiteRuntime\Safe::image($i['image'] ?? null));
 @endphp
 @once
 <style>
@@ -24,10 +24,10 @@
     @include('pie::partials.head', ['props' => $props])
     @if ($photos)
         <div class="pie-gallery-{{ $variant }}">
-            @foreach ($photos as $item)
+            @foreach ($photos as $i => $item)
                 <figure>
-                    <div class="pie-media">@include('pie::partials.image', ['image' => $item['image'], 'sizes' => '(min-width: 860px) 33vw, 50vw'])</div>
-                    @if (! empty($item['caption']))<figcaption>{{ $item['caption'] }}</figcaption>@endif
+                    <div class="pie-media"@pieField("items.$i.image")>@include('pie::partials.image', ['image' => $item['image'], 'field' => '', 'sizes' => '(min-width: 860px) 33vw, 50vw'])</div>
+                    @if (! empty($item['caption']))<figcaption @pieField("items.$i.caption")>{{ $item['caption'] }}</figcaption>@endif
                 </figure>
             @endforeach
         </div>

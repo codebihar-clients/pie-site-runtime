@@ -15,8 +15,8 @@
     @include('pie::partials.head', ['props' => $props])
     <div class="{{ $variant === 'card' ? 'pie-card' : '' }}">
         <table class="pie-hours-table">
-            @foreach ($items as $item)<tr><td>{{ $item['days'] ?? '' }}</td><td>{{ $item['time'] ?? '' }}</td></tr>@endforeach
+            @foreach ($items as $i => $item)<tr><td @pieField("items.$i.days")>{{ $item['days'] ?? '' }}</td><td @pieField("items.$i.time")>{{ $item['time'] ?? '' }}</td></tr>@endforeach
         </table>
-        @if (! empty($props['note']))<p class="pie-hours-note">{{ $props['note'] }}</p>@endif
+        @if (! empty($props['note']))<p class="pie-hours-note"@pieField('props.note')>{{ $props['note'] }}</p>@endif
     </div>
 </div>

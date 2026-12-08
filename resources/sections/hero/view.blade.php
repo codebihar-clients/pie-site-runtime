@@ -30,8 +30,8 @@
 @endonce
 <div class="pie-hero-{{ $variant }} {{ $hasImage ? 'has-bg' : '' }}">
     @if ($variant === 'cover')
-        <div class="pie-hero-bg">
-            @if ($hasImage)@include('pie::partials.image', ['image' => $props['image'], 'eager' => true])@else<div class="pie-art"></div>@endif
+        <div class="pie-hero-bg"@pieField('props.image')>
+            @if ($hasImage)@include('pie::partials.image', ['image' => $props['image'], 'eager' => true, 'field' => ''])@else<div class="pie-art"></div>@endif
         </div>
         <div class="pie-wrap"><div style="max-width:780px">@include('pie-sections::hero.copy')</div></div>
     @elseif ($variant === 'minimal')
@@ -40,7 +40,7 @@
         <div class="pie-wrap">
             <div>@include('pie-sections::hero.copy')</div>
             <div class="pie-hero-visual">
-                @include('pie::partials.media', ['image' => $props['image'] ?? null, 'ratio' => $variant === 'centered' ? '16/8' : '4/5', 'eager' => true, 'sizes' => $variant === 'centered' ? '100vw' : '(min-width: 900px) 50vw, 100vw'])
+                @include('pie::partials.media', ['image' => $props['image'] ?? null, 'ratio' => $variant === 'centered' ? '16/8' : '4/5', 'field' => 'props.image', 'eager' => true, 'sizes' => $variant === 'centered' ? '100vw' : '(min-width: 900px) 50vw, 100vw'])
             </div>
         </div>
     @endif

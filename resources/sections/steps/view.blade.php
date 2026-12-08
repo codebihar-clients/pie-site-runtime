@@ -17,8 +17,8 @@
             <li class="pie-step">
                 <span class="pie-step-num">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
                 <div>
-                    <h3>{{ $item['title'] ?? '' }}</h3>
-                    @if (! empty($item['text']))<p>{{ $item['text'] }}</p>@endif
+                    <h3 @pieField("items.$i.title")>{{ $item['title'] ?? '' }}</h3>
+                    @if (! empty($item['text']))<p @pieField("items.$i.text")>{{ $item['text'] }}</p>@endif
                 </div>
             </li>
         @endforeach

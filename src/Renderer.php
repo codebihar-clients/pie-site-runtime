@@ -14,6 +14,11 @@ class Renderer
 
     public function page(array $page): string
     {
+        return Edit::during($this->editing, fn () => $this->render($page));
+    }
+
+    private function render(array $page): string
+    {
         $sections = [];
         foreach ($page['sections'] ?? [] as $section) {
             $html = $this->section($section);
