@@ -3,7 +3,7 @@
 (function () {
     try {
         var owner = JSON.parse(localStorage.getItem('pie-owner') || 'null');
-        if (!owner || !/^[0-9a-f-]{36}$/.test(owner.site) || sessionStorage.getItem('pie-owner-hidden')) return;
+        if (!owner || !/^[0-9a-f-]{36}$/.test(owner.site) ) return;
 
         var host = document.createElement('div');
         host.style.cssText = 'position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:2147483647';
@@ -15,8 +15,8 @@
             + 'button{width:32px;height:32px;margin-right:4px;border:0;border-radius:999px;background:transparent;color:#a8a196;font-size:18px;line-height:1;cursor:pointer}'
             + '</style><div class="w"><a><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit website</a><button type="button" aria-label="Hide the edit button">&times;</button></div>';
         root.querySelector('a').href = @json(config('site-runtime.editor_api')) + '/app/v4/piesite/' + owner.site + '/customize';
+        // Hidden for this page view only, a reload shows it again.
         root.querySelector('button').addEventListener('click', function () {
-            sessionStorage.setItem('pie-owner-hidden', '1');
             host.remove();
         });
         document.body.appendChild(host);

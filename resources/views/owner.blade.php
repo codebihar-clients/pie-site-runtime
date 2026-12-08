@@ -9,7 +9,6 @@
     <script>
         try {
             localStorage.setItem('pie-owner', JSON.stringify({ site: @json($site) }));
-            sessionStorage.removeItem('pie-owner-hidden');
         } catch (e) {}
         location.replace('/');
     </script>

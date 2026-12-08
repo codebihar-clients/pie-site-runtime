@@ -47,7 +47,6 @@
                     sessionStorage.setItem(key, r.data.token);
                     // Pages of this site now show the owner's Edit button in this browser.
                     localStorage.setItem('pie-owner', JSON.stringify({ site: r.data.site.uuid }));
-                    sessionStorage.removeItem('pie-owner-hidden');
                 } catch (e) {}
                 window.PieEditor = { api: api, token: r.data.token, session: r.data };
 
