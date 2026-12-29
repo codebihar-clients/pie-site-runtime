@@ -10,6 +10,8 @@ class Renderer
     // Section backgrounds, every section schema offers them as its `tone` prop.
     public const TONES = ['default', 'alt', 'inverse', 'primary'];
 
+    private array $styled = [];
+
     public function __construct(private Document $document, private bool $editing = false) {}
 
     public function page(array $page): string
@@ -40,25 +42,50 @@ class Renderer
     private function section(array $section): ?string
     {
         $type = (string) ($section['type'] ?? '');
-        if (! preg_match('/^[a-z][a-z0-9-]{0,39}$/', $type) || ! View::exists("pie-sections::{$type}.view")) {
+        $custom = str_starts_with($type, 'c-') ? $this->customType($type) : null;
+        if (! preg_match('/^[a-z][a-z0-9-]{0,39}$/', $type) || (! $custom && ! View::exists("pie-sections::{$type}.view"))) {
             return null;
         }
 
-        $html = View::make("pie-sections::{$type}.view", [
-            'section' => $section,
-            'props' => $section['props'] ?? [],
-            'items' => array_values(array_filter($section['items'] ?? [], 'is_array')),
-            'variant' => (string) ($section['variant'] ?? ''),
-            'doc' => $this->document,
-        ])->render();
+        $style = '';
+        if ($custom) {
+            [$html, $css, $vars] = CustomSection::render($custom, $section);
+            if ($css !== '' && ! isset($this->styled[$type])) {
+                $this->styled[$type] = true;
+                $html = '<style>'.$css.'</style>'.$html;
+            }
+            $style = $vars;
+        } else {
+            $html = View::make("pie-sections::{$type}.view", [
+                'section' => $section,
+                'props' => $section['props'] ?? [],
+                'items' => array_values(array_filter($section['items'] ?? [], 'is_array')),
+                'variant' => (string) ($section['variant'] ?? ''),
+                'doc' => $this->document,
+            ])->render();
+        }
 
         $id = preg_replace('/[^A-Za-z0-9_-]/', '', (string) ($section['id'] ?? ''));
         $tone = in_array($section['props']['tone'] ?? null, self::TONES, true) ? $section['props']['tone'] : 'default';
-        $attrs = 'id="'.e($id).'" class="pie-section pie-'.$type.' pie-tone-'.$tone.'"';
+        $attrs = 'id="'.e($id).'" class="pie-section pie-'.$type.' pie-tone-'.$tone.($custom ? ' pie-custom' : '').'"';
+        if ($style !== '') {
+            $attrs .= ' style="'.e($style).'"';
+        }
         if ($this->editing) {
             $attrs .= ' data-pie-section="'.e($id).'" data-pie-type="'.e($type).'"';
         }
 
         return "<section {$attrs}>{$html}</section>";
+    }
+
+    private function customType(string $type): ?array
+    {
+        foreach ((array) $this->document->get('custom_types', []) as $custom) {
+            if (is_array($custom) && ($custom['type'] ?? null) === $type) {
+                return $custom;
+            }
+        }
+
+        return null;
     }
 }
