@@ -308,7 +308,9 @@ final class Template
         }
 
         $state->count++;
-        $scope = $inEach ? ($fields['items'] ?? []) : ($fields['props'] ?? []);
+        // Directives on the repeated element itself read the item, like the ones inside it.
+        $repeats = ! $inEach && ! empty($fields['items']) && trim($el->getAttribute('pie-each')) === 'items';
+        $scope = $inEach || $repeats ? ($fields['items'] ?? []) : ($fields['props'] ?? []);
         $each = false;
 
         foreach (iterator_to_array($el->attributes) as $attr) {
@@ -521,7 +523,7 @@ final class Template
                 [$prop, $value] = array_pad(explode(':', $decl, 2), 2, null);
                 $prop = strtolower(trim((string) $prop));
                 $value = trim((string) $value);
-                if (! preg_match('/^(--[a-z0-9-]{1,40}|-?[a-z][a-z-]{0,40})$/', $prop) || $value === '' || strlen($value) > 1000) {
+                if (! preg_match('/^(--[a-z0-9-]{1,40}|-?[a-z][a-z-]{0,40})$/', $prop) || $value === '' || strlen($value) > 1000 || ! self::quotesClosed($value)) {
                     $errors[] = 'The CSS declaration "'.substr(trim($decl), 0, 60).'" isn\'t valid.';
 
                     continue;
@@ -534,6 +536,21 @@ final class Template
         }
 
         return $nodes;
+    }
+
+    // An unclosed string would swallow the rest of the section's CSS.
+    private static function quotesClosed(string $value): bool
+    {
+        $quote = null;
+        foreach (str_split($value) as $c) {
+            if ($quote) {
+                $quote = $c === $quote ? null : $quote;
+            } elseif ($c === '"' || $c === "'") {
+                $quote = $c;
+            }
+        }
+
+        return $quote === null;
     }
 
     // Position of the first of $chars outside quoted strings.
